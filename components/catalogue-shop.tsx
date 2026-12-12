@@ -156,6 +156,7 @@ function CatalogueProductCard({
       <div className="catalogue-card-content">
         <div className="catalogue-product-heading">
           <h3><Link href={`/catalogue/${product.slug}`}>{product.name}</Link></h3>
+          <strong className="catalogue-price" aria-live="polite">{displayPrice}</strong>
         </div>
         <p className="catalogue-product-description">{product.description}</p>
         {product.digital && (
@@ -163,50 +164,48 @@ function CatalogueProductCard({
             {product.recipeCount ? `${product.recipeCount} recipes · ` : ''}Digital recipe eBook
           </p>
         )}
-        {selectedSize && (
-          <p className="catalogue-selected-summary" aria-live="polite">
-            Selected: <strong>{selectedSize.label}</strong> · {displayPrice}
-          </p>
-        )}
-        <p className="catalogue-price" aria-live="polite">{displayPrice}</p>
-        {product.sizes && product.sizes.length > 0 && (
-          <label className="catalogue-size-field" htmlFor={selectId}>
-            <span>Select Size</span>
-            <select
-              id={selectId}
-              value={selectedIndex}
-              onChange={(event) => setSelectedIndex(Number(event.target.value))}
-            >
-              {product.sizes.map((option, index) => (
-                <option value={index} key={option.label}>
-                  {option.label} — {option.price}
-                </option>
-              ))}
-            </select>
-          </label>
-        )}
-        <div className="catalogue-card-actions">
-          <button className="catalogue-add-button" type="button" onClick={handleAdd}>
-            <ShoppingBag size={14} aria-hidden="true" />
-            Add to order
-          </button>
-          <Link className="catalogue-details-action" href={`/catalogue/${product.slug}`}>
-            View details <ArrowUpRight aria-hidden="true" />
-          </Link>
-          <a
-            className="catalogue-whatsapp-link"
-            href={getProductWhatsAppUrl(product, selectedSize)}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Order on WhatsApp
-          </a>
+        <div className="catalogue-card-footer">
+          {product.sizes && product.sizes.length > 0 && (
+            <label className="catalogue-size-field" htmlFor={selectId}>
+              <span>Select Size</span>
+              <select
+                id={selectId}
+                value={selectedIndex}
+                onChange={(event) => setSelectedIndex(Number(event.target.value))}
+              >
+                {product.sizes.map((option, index) => (
+                  <option value={index} key={option.label}>
+                    {option.label} — {option.price}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+          <div className="catalogue-card-actions">
+            <button className="catalogue-add-button" type="button" onClick={handleAdd}>
+              <ShoppingBag size={14} aria-hidden="true" />
+              Add to order
+            </button>
+            <div className="catalogue-card-links">
+              <Link className="catalogue-details-action" href={`/catalogue/${product.slug}`}>
+                View details <ArrowUpRight aria-hidden="true" />
+              </Link>
+              <a
+                className="catalogue-whatsapp-link"
+                href={getProductWhatsAppUrl(product, selectedSize)}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Order on WhatsApp
+              </a>
+            </div>
+          </div>
+          {isAdded && (
+            <span className="catalogue-cart-feedback" role="status">
+              Added {selectedSize ? `${selectedSize.label} ` : ''}to cart
+            </span>
+          )}
         </div>
-        {isAdded && (
-          <span className="catalogue-cart-feedback" role="status">
-            Added {selectedSize ? `${selectedSize.label} ` : ''}to your shared cart
-          </span>
-        )}
       </div>
     </article>
   )

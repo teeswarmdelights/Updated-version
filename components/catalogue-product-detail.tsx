@@ -82,6 +82,7 @@ export function CatalogueProductDetail({ product }: { product: CatalogueProduct 
                   : '2026 BAKERY CATALOGUE'}
             </p>
             <h1>{product.name}</h1>
+            <p className="catalogue-detail-price" aria-live="polite">{displayPrice}</p>
             <p className="catalogue-detail-meta">{product.description}</p>
             {product.physicalLimited && (
               <ul className="catalogue-detail-limited">
@@ -94,12 +95,6 @@ export function CatalogueProductDetail({ product }: { product: CatalogueProduct 
                 {product.recipeCount ? `${product.recipeCount} recipes · ` : ''}Digital recipe eBook
               </p>
             )}
-            {selectedSize && (
-              <p className="catalogue-detail-selected" aria-live="polite">
-                Selected size: <strong>{selectedSize.label}</strong>
-              </p>
-            )}
-            <p className="catalogue-detail-price" aria-live="polite">{displayPrice}</p>
             {product.sizes && product.sizes.length > 0 && (
               <label className="catalogue-detail-size" htmlFor={selectId}>
                 <span>Select Size</span>
@@ -129,6 +124,10 @@ export function CatalogueProductDetail({ product }: { product: CatalogueProduct 
                 <ShoppingBag size={15} aria-hidden="true" />
                 {isPhysicalLimited ? `Pre-Order Copy — ${displayPrice}` : 'Add to Cart'}
               </button>
+              <a className="catalogue-detail-whatsapp" href={getProductWhatsAppUrl(product, selectedSize)} target="_blank" rel="noreferrer">
+                {isPhysicalLimited ? 'Pre-order via WhatsApp' : 'Order via WhatsApp'}{' '}
+                <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
               <Link className="catalogue-detail-cart-link" href="/cart">Review order</Link>
             </div>
             {addedFeedback && (
@@ -136,10 +135,6 @@ export function CatalogueProductDetail({ product }: { product: CatalogueProduct 
                 {isPhysicalLimited ? `Pre-order for ${addedFeedback}` : `Added ${addedFeedback}`} ({displayPrice}) added to your shared cart.
               </p>
             )}
-            <a className="catalogue-detail-back" href={getProductWhatsAppUrl(product, selectedSize)} target="_blank" rel="noreferrer">
-              {isPhysicalLimited ? 'Pre-order this copy via WhatsApp' : 'Order this selection via WhatsApp'}{' '}
-              <ArrowUpRight size={13} style={{ display: 'inline', verticalAlign: 'middle' }} aria-hidden="true" />
-            </a>
             <Link className="catalogue-detail-back" href="/catalogue">Continue browsing the catalogue</Link>
           </div>
         </article>

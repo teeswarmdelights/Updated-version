@@ -42,17 +42,13 @@ export default function PhysicalBookSpotlight() {
                 alt={book.imageAlt}
                 fill
                 unoptimized
-                sizes="(max-width: 760px) 86vw, 440px"
+                sizes="(max-width: 760px) 86vw, 420px"
                 style={{
                   objectPosition: book.imagePosition ?? '50% 49%',
                   transform: 'scale(1.1)',
                 }}
               />
             </Link>
-          </div>
-          <div className="book-spotlight-caption">
-            <span>PHYSICAL COLLECTOR&apos;S COPY</span>
-            <span>SPIRAL-BOUND HARDCOPY · {book.recipeCount} RECIPES</span>
           </div>
         </div>
 
@@ -84,7 +80,7 @@ export default function PhysicalBookSpotlight() {
               <span>PRE-ORDER PRICE</span>
               <strong>{book.price}</strong>
             </div>
-            <p>Physical hardcopy edition · Secure yours before all 200 copies are claimed.</p>
+            <p>Spiral-bound physical hardcopy · {book.recipeCount} signature recipes</p>
           </div>
 
           <div className="book-spotlight-actions">

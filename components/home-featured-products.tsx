@@ -69,15 +69,12 @@ function FeaturedProductCard({
           title={`Add ${product.name} to cart`}
           onClick={handleAdd}
         >
-          <ShoppingBag size={19} aria-hidden="true" />
-          <Plus className="home-product-add-plus" size={10} aria-hidden="true" />
+          <ShoppingBag size={18} aria-hidden="true" />
+          <Plus className="home-product-add-plus" size={9} aria-hidden="true" />
         </button>
       </div>
       <div className="home-product-details">
-        <div>
-          <h3><Link href={`/catalogue/${product.slug}`}>{product.name}</Link></h3>
-          {selectedSize && <p>{selectedSize.label}</p>}
-        </div>
+        <h3><Link href={`/catalogue/${product.slug}`}>{product.name}</Link></h3>
         <strong aria-live="polite">{displayPrice}</strong>
       </div>
       {product.sizes && product.sizes.length > 0 && (
@@ -122,9 +119,11 @@ export default function HomeFeaturedProducts() {
             />
           ))}
         </div>
-        <p className="home-product-feedback" role="status" aria-live="polite">
-          {addedLabel ? `Added ${addedLabel} to your shared cart.` : ''}
-        </p>
+        {addedLabel && (
+          <p className="home-product-feedback" role="status" aria-live="polite">
+            Added {addedLabel} to your shared cart. <Link href="/cart">View cart</Link>
+          </p>
+        )}
       </div>
     </section>
   )

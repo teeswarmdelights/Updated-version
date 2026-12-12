@@ -63,7 +63,7 @@ function getMenuProducts(table: PriceTableData): MenuProduct[] {
     return [{
       id: table.caption.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
       name: cleanName,
-      details: 'Choose from the package sizes shown on the 2026 price list. Please confirm availability with Tee when ordering.',
+      details: 'Choose a package size from the 2026 price list.',
       photo: productPhoto(cleanName, table.caption),
       options: table.rows.map((row) => ({ label: row[0], displayPrice: row[1], amount: parseRand(row[1]) })),
     }]
@@ -98,7 +98,7 @@ function getMenuProducts(table: PriceTableData): MenuProduct[] {
     return {
       id: `${table.caption}-${label}`.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
       name,
-      details: 'Select a package size to view its 2026 price. Collection and delivery are arranged separately.',
+      details: '',
       photo: productPhoto(label, table.caption),
       options,
     }
@@ -139,7 +139,7 @@ function MenuProductCard({ product }: { product: MenuProduct }) {
           <h3>{product.name}</h3>
           <strong aria-live="polite">{selectedOption.displayPrice}</strong>
         </div>
-        <p className="menu-product-includes">{product.details}</p>
+        {product.details && <p className="menu-product-includes">{product.details}</p>}
         {product.options.length > 1 ? (
           <label className="menu-product-size" htmlFor={selectId}>
             <span>Select Size</span>

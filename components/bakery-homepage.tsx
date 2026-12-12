@@ -105,6 +105,15 @@ const navItems = [
   { label: 'Get in Touch', href: '/contact' },
 ]
 
+const desktopNavLinks = [
+  { label: 'Home', href: '/' },
+  { label: 'Our Story', href: '/our-story' },
+  { label: 'Baked Goods', href: '/catalogue' },
+  { label: 'eBooks', href: '/catalogue#recipe-ebooks' },
+  { label: 'Baking Classes', href: bakingClassesWhatsAppUrl, external: true },
+  { label: 'Get in Touch', href: '/contact' },
+]
+
 const menuSections: { title: string; links: { label: string; href: string; external?: boolean }[] }[] = [
   {
     title: 'Shop',
@@ -174,6 +183,17 @@ export function Header() {
       <Link className="wordmark" href="/" aria-label="Tee's Warm Delights home">
         <span className="wordmark-logo" role="img" aria-label="Tee's Warm Delights logo" style={{ backgroundImage: `url("${brandImages.logo}")` }} />
       </Link>
+      <nav className="desktop-nav" aria-label="Desktop navigation">
+        {desktopNavLinks.map((item) => item.external ? (
+          <a className="desktop-nav-link" href={item.href} key={item.label} target="_blank" rel="noreferrer">
+            {item.label}
+          </a>
+        ) : (
+          <Link className="desktop-nav-link" href={item.href} key={item.label}>
+            {item.label}
+          </Link>
+        ))}
+      </nav>
       {menuOpen && <button className="menu-backdrop" type="button" aria-label="Close navigation menu" onClick={() => setMenuOpen(false)} />}
       <nav id="primary-navigation" className={`main-nav ${menuOpen ? 'is-open' : ''}`} aria-label="Main navigation" aria-hidden={!menuOpen}>
         <div className="main-nav-intro">
@@ -237,8 +257,7 @@ function Welcome() {
           <div className="welcome-photo-frame">
             <Image src={brandImages.tote} alt="Tee's Warm Delights logo printed on the bakery's cream tote bag" fill unoptimized sizes="(max-width: 760px) 90vw, 46vw" style={{ objectPosition: '50% 50%', transform: 'scale(1.08)' }} />
           </div>
-          <div className="photo-note"><span>MADE IN SMALL BATCHES</span><Sparkles className="note-flower" size={17} strokeWidth={1.3} aria-hidden="true" /></div>
-          <div className="photo-number">01 <span>/ A WARM WELCOME</span></div>
+          <p className="photo-caption">MADE IN SMALL BATCHES · SPRINGS</p>
         </Reveal>
         <Reveal className="welcome-copy">
           <p className="eyebrow"><span /> A WARM WELCOME</p>
@@ -353,15 +372,16 @@ export function About() {
   return (
     <section className="about about-story section-pad" id="about">
       <div className="page-width about-story-grid">
-        <Reveal className="about-story-photo-gallery">
-          <div className="about-story-photo about-story-photo-main">
-            <Image src={teePortrait.src} alt={teePortrait.alt} fill unoptimized sizes="(max-width: 760px) 60vw, 30vw" />
-            <span>TEE · TIYISELANI MALULEKE</span>
+        <Reveal className="about-story-media">
+          <div className="about-story-photo-gallery">
+            <div className="about-story-photo about-story-photo-main">
+              <Image src={teePortrait.src} alt={teePortrait.alt} fill unoptimized sizes="(max-width: 760px) 60vw, 30vw" />
+            </div>
+            <div className="about-story-photo about-story-photo-closeup">
+              <Image src={teePortraitCloseup.src} alt={teePortraitCloseup.alt} fill unoptimized sizes="(max-width: 760px) 35vw, 18vw" />
+            </div>
           </div>
-          <div className="about-story-photo about-story-photo-closeup">
-            <Image src={teePortraitCloseup.src} alt={teePortraitCloseup.alt} fill unoptimized sizes="(max-width: 760px) 35vw, 18vw" />
-            <span>MEET TEE</span>
-          </div>
+          <p className="about-story-caption">TEE · TIYISELANI MALULEKE</p>
         </Reveal>
         <Reveal className="about-story-copy">
           <p className="eyebrow"><span /> MEET TEE</p>
@@ -408,25 +428,29 @@ export function Contact() {
 
 function HomeDestinations() {
   const destinations = [
-    { label: 'Baked Goods', href: '/catalogue' },
-    { label: 'Menu & Prices', href: '/menu-prices' },
-    { label: 'Our Story', href: '/our-story' },
-    { label: 'Scenes', href: '/scenes' },
-    { label: 'Get in Touch', href: '/contact' },
+    { label: 'Baked Goods', note: 'Biscuits, scones, queen cakes & eBooks', href: '/catalogue' },
+    { label: 'Menu & Prices', note: 'Full 2026 package sizes & rates', href: '/menu-prices' },
+    { label: 'Our Story', note: 'The journey behind Tee’s Warm Delights', href: '/our-story' },
+    { label: 'Scenes', note: 'Fresh batches from Tee’s kitchen', href: '/scenes' },
+    { label: 'Get in Touch', note: 'Orders, baking classes & enquiries', href: '/contact' },
   ]
 
   return (
     <section className="home-pathways section-pad" aria-labelledby="home-pathways-title">
-      <div className="page-width">
+      <div className="page-width home-pathways-split">
         <div className="home-pathways-heading">
           <p className="eyebrow"><span /> A LITTLE MORE TO EXPLORE</p>
           <h2 id="home-pathways-title">Find your <em>something lovely.</em></h2>
+          <p className="home-pathways-intro">Explore our full bakehouse catalogue, check 2026 box sizes, or connect directly with Tee in Springs.</p>
         </div>
-        <div className="home-path-grid">
+        <div className="home-path-list">
           {destinations.map((destination, index) => (
             <Link className="home-path-card" href={destination.href} key={destination.href}>
               <span className="home-path-index">0{index + 1}</span>
-              <span className="home-path-label">{destination.label}</span>
+              <div className="home-path-copy">
+                <span className="home-path-label">{destination.label}</span>
+                <span className="home-path-note">{destination.note}</span>
+              </div>
               <ArrowUpRight size={18} strokeWidth={1.5} aria-hidden="true" />
             </Link>
           ))}
@@ -436,23 +460,29 @@ function HomeDestinations() {
   )
 }
 
+function SiteFooter() {
+  return (
+    <footer className="route-footer">
+      <div className="page-width route-footer-inner">
+        <div>
+          <Link className="route-footer-brand" href="/">TEE&apos;S WARM DELIGHTS</Link>
+          <p>Made with care in Springs, South Africa.</p>
+        </div>
+        <nav aria-label="Footer navigation">
+          {navItems.map((item) => <Link href={item.href} key={item.href}>{item.label}</Link>)}
+          <a href={bakingClassesWhatsAppUrl} target="_blank" rel="noreferrer">Baking Classes</a>
+        </nav>
+      </div>
+    </footer>
+  )
+}
+
 export function BakeryPageFrame({ children }: { children: React.ReactNode }) {
   return (
     <main className="bakery-site bakery-route">
       <Header />
       {children}
-      <footer className="route-footer">
-        <div className="page-width route-footer-inner">
-          <div>
-            <Link className="route-footer-brand" href="/">TEE&apos;S WARM DELIGHTS</Link>
-            <p>Made with care in Springs, South Africa.</p>
-          </div>
-          <nav aria-label="Footer navigation">
-            {navItems.map((item) => <Link href={item.href} key={item.href}>{item.label}</Link>)}
-            <a href={bakingClassesWhatsAppUrl} target="_blank" rel="noreferrer">Baking Classes</a>
-          </nav>
-        </div>
-      </footer>
+      <SiteFooter />
     </main>
   )
 }
@@ -549,7 +579,7 @@ function BakingClassesInvite() {
           <X size={18} strokeWidth={1.6} />
         </button>
         <div className="baking-invite-image">
-          <Image src="/images/baking-studio.webp" alt="Freshly baked treats ready to share" fill sizes="(max-width: 600px) 100vw, 260px" />
+          <Image src="/assets/aistudio/WhatsApp_Image_2026-12-12_at_05.08.22__1__a7a48128.jpeg" alt="Freshly baked treats ready to share" fill sizes="(max-width: 600px) 100vw, 260px" />
           <span className="baking-invite-image-note"><Sparkles size={14} strokeWidth={1.4} /> LEARN · BAKE · CREATE</span>
         </div>
         <div className="baking-invite-copy">
@@ -577,6 +607,7 @@ export default function BakeryHomepage() {
       <HomeFeaturedProducts />
       <Welcome />
       <HomeDestinations />
+      <SiteFooter />
       <BakingClassesInvite />
     </main>
   )
