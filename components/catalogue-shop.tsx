@@ -48,8 +48,7 @@ function LimitedBookFeatureCard({
             unoptimized
             sizes="(max-width: 760px) 86vw, 380px"
             style={{
-              objectPosition: product.imagePosition ?? '50% 49%',
-              transform: 'scale(1.1)',
+              objectPosition: product.imagePosition ?? '50% 50%',
             }}
           />
         </Link>
@@ -211,29 +210,68 @@ function CatalogueProductCard({
   )
 }
 
-export function CatalogueShop() {
+export function CatalogueShop({ view = 'baked-goods' }: { view?: 'baked-goods' | 'ebooks' }) {
   const [addedKey, setAddedKey] = useState('')
+  const isEbooks = view === 'ebooks'
+  const visibleCategories = catalogueCategories.filter((category) =>
+    isEbooks
+      ? category.id === 'recipe-ebooks'
+      : category.id === 'biscuits' || category.id === 'muffins' || category.id === 'scones-baked-goods',
+  )
 
   return (
     <section className="catalogue-page">
       <div className="catalogue-width">
         <header className="catalogue-intro">
-          <p className="catalogue-eyebrow">TEE&apos;S WARM DELIGHTS · PRODUCT CATALOGUE</p>
-          <h1>Something lovely for <em>every table.</em></h1>
-          <p className="catalogue-lede">Pre-order our limited-edition physical recipe book, or browse biscuits, scones, queen cakes and digital recipe eBooks. Choose a container size to see the 2026 price, add items to your order, or send your selection to Tee on WhatsApp.</p>
+          <p className="catalogue-eyebrow">
+            {isEbooks ? "TEE'S WARM DELIGHTS · RECIPE EBOOKS" : "TEE'S WARM DELIGHTS · BAKED GOODS"}
+          </p>
+          <h1>
+            {isEbooks ? (
+              <>Baking recipes to <em>keep &amp; share.</em></>
+            ) : (
+              <>Something lovely for <em>every table.</em></>
+            )}
+          </h1>
+          <p className="catalogue-lede">
+            {isEbooks
+              ? 'Browse digital recipe collections and beginner baking journals from Tee’s kitchen. Add an eBook to your order, or send your selection to Tee on WhatsApp.'
+              : 'Browse freshly baked biscuits, muffins, scones and queen cakes from Tee’s kitchen. Choose a container size to see the 2026 price, add items to your order, or send your selection to Tee on WhatsApp.'}
+          </p>
           <div className="catalogue-intro-links">
             <Link className="catalogue-home-link" href="/"><Home aria-hidden="true" /> Return to homepage</Link>
-            <span>Collection and delivery are arranged separately when confirming with Tee.</span>
+            <span>
+              {isEbooks
+                ? 'Digital recipe eBooks are arranged directly with Tee after order confirmation.'
+                : 'Collection and delivery are arranged separately when confirming with Tee.'}
+            </span>
           </div>
         </header>
 
-        <nav className="catalogue-jump" aria-label="Catalogue categories">
-          {catalogueCategories.map((category) => (
+        <nav className="catalogue-jump" aria-label={isEbooks ? 'Shop pages' : 'Baked goods categories'}>
+          {!isEbooks && visibleCategories.map((category) => (
             <a href={`#${category.id}`} key={category.id}>{category.heading}<ArrowRight aria-hidden="true" /></a>
           ))}
+          {isEbooks ? (
+            <>
+              <Link href="/catalogue">Baked Goods<ArrowRight aria-hidden="true" /></Link>
+              <Link href="/ultimate-biscuit-book">Ultimate Biscuit Book (Pre-Order)<ArrowRight aria-hidden="true" /></Link>
+            </>
+          ) : (
+            <>
+              <Link href="/ebooks">Recipe eBooks<ArrowRight aria-hidden="true" /></Link>
+              <Link href="/ultimate-biscuit-book">Ultimate Biscuit Book (Pre-Order)<ArrowRight aria-hidden="true" /></Link>
+            </>
+          )}
         </nav>
 
-        {catalogueCategories.map((category, categoryIndex) => (
+        {isEbooks && (
+          <p className="ebook-policy-notice" role="note">
+            <strong>eBook Policy:</strong> Please save your file safely once received. If you lose an eBook you have already bought, no new copy will be sent to you—this is our policy.
+          </p>
+        )}
+
+        {visibleCategories.map((category, categoryIndex) => (
           <section className="catalogue-section" id={category.id} key={category.id} aria-labelledby={`${category.id}-heading`}>
             <header className="catalogue-section-heading">
               <div>

@@ -89,6 +89,11 @@ export default function CartView() {
               <input id="customer-name" name="customerName" autoComplete="name" value={customerName} onChange={(event) => setCustomerName(event.target.value)} placeholder="Enter your name" />
               <div className="cart-subtotal"><span>Order Total</span><strong>{formatRand(subtotal)}</strong></div>
               <p className="cart-shipping-note">Collection and delivery are arranged separately. Please confirm availability with Tee when sending your WhatsApp order.</p>
+              {items.some((item) => item.id.includes('ebook') || item.id.includes('baking-journal')) && (
+                <p className="ebook-policy-notice ebook-policy-notice-cart" role="note">
+                  <strong>eBook Policy:</strong> Please save your eBook safely once received — if a purchased eBook is lost, no new copy will be sent to you.
+                </p>
+              )}
               <a className={`button button-dark cart-checkout${customerName.trim() ? '' : ' is-disabled'}`} href={customerName.trim() ? checkoutHref : undefined} target="_blank" rel="noreferrer" aria-disabled={!customerName.trim()} onClick={(event) => { if (!customerName.trim()) { event.preventDefault(); document.getElementById('customer-name')?.focus() } }}>
                 Send Order via WhatsApp
               </a>

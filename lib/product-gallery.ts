@@ -4,6 +4,7 @@ export type GalleryCategory =
   | 'shortbread'
   | 'ginger biscuits'
   | 'scones'
+  | 'muffins'
   | 'queen cakes'
   | 'snowballs'
 
@@ -20,117 +21,128 @@ export const galleryPhotos: GalleryPhoto[] = [
     src: '/assets/aistudio/WhatsApp_Image_2026-12-12_at_03.45.26__3__45509282.jpeg',
     alt: '3L box of assorted biscuits in eight flavours from Tee’s Warm Delights',
     category: 'assorted biscuits',
-    position: '50% 49%',
+    position: '50% 50%',
   },
   {
     src: '/assets/aistudio/WhatsApp_Image_2026-12-12_at_03.45.28__1__cbc8addf.jpeg',
     alt: '3L window box of Tee’s assorted choc creams biscuits',
     category: 'choc creams',
-    position: '50% 49%',
+    position: '50% 50%',
   },
   {
     src: '/assets/aistudio/WhatsApp_Image_2026-12-12_at_03.45.23__3__7fa2a853.jpeg',
     alt: 'Tee’s assorted choc creams arranged on a white serving tray',
     category: 'choc creams',
-    position: '50% 49%',
+    position: '50% 50%',
   },
   {
     src: '/assets/aistudio/WhatsApp_Image_2026-12-12_at_03.45.25__2__12a13aae.jpeg',
     alt: 'Freshly baked choc coconut creams in a white ceramic dish',
     category: 'choc creams',
-    position: '50% 48%',
+    position: '50% 50%',
   },
   {
     src: '/assets/aistudio/WhatsApp_Image_2026-12-12_at_03.45.25__1__48eafc42.jpeg',
     alt: 'Golden milky shortbread squares arranged on a white tray',
     category: 'shortbread',
-    position: '50% 49%',
-    brighten: true,
+    position: '50% 50%',
   },
   {
     src: '/assets/aistudio/WhatsApp_Image_2026-12-12_at_03.45.24_fabe3ffb.jpeg',
     alt: 'Crackled ginger biscuits freshly baked on a white tray',
     category: 'ginger biscuits',
-    position: '50% 49%',
+    position: '50% 50%',
   },
   {
     src: '/assets/aistudio/WhatsApp_Image_2026-12-12_at_03.45.26_dcf35e87.jpeg',
     alt: 'Soft coconut-dusted snowballs cooling on a wire rack',
     category: 'snowballs',
-    position: '50% 49%',
+    position: '50% 50%',
   },
   {
     src: '/assets/aistudio/WhatsApp_Image_2026-12-12_at_03.45.23__2__a4c2e970.jpeg',
     alt: 'Golden coconut scones arranged neatly on a black serving tray',
     category: 'scones',
-    position: '50% 49%',
+    position: '50% 50%',
   },
   {
     src: '/assets/aistudio/WhatsApp_Image_2026-12-12_at_03.45.28__2__6d30d0b8.jpeg',
     alt: 'A 20L bucket of assorted scones in three flavours',
     category: 'scones',
-    position: '50% 47%',
+    position: '50% 50%',
   },
   {
     src: '/assets/aistudio/WhatsApp_Image_2026-12-12_at_03.45.22__2__d6041fbe.jpeg',
     alt: 'Freshly baked orange cinnamon scones packed in a lined box',
     category: 'scones',
-    position: '50% 48.5%',
+    position: '50% 50%',
   },
   {
     src: '/assets/aistudio/WhatsApp_Image_2026-12-12_at_03.45.22_fbda6a30.jpeg',
     alt: 'Golden lemon blueberry scones filled in a green bucket',
     category: 'scones',
-    position: '50% 48.5%',
+    position: '50% 50%',
   },
   {
     src: '/assets/aistudio/WhatsApp_Image_2026-12-12_at_03.45.20_e1cc9875.jpeg',
     alt: 'Warm golden apple cinnamon scones in a green bucket',
     category: 'scones',
-    position: '50% 48.5%',
+    position: '50% 50%',
   },
   {
     src: '/assets/aistudio/WhatsApp_Image_2026-12-12_at_03.45.18__1__9af30a25.jpeg',
     alt: 'Square golden vanilla custard scones stacked on a wooden tray',
     category: 'scones',
-    position: '50% 48.5%',
+    position: '50% 50%',
   },
   {
     src: '/assets/aistudio/WhatsApp_Image_2026-12-12_at_03.45.18_2b344b83.jpeg',
     alt: 'Golden glazed lemon poppyseed scones on a baking sheet',
     category: 'scones',
-    position: '50% 48.5%',
+    position: '50% 50%',
   },
   {
     src: '/assets/aistudio/WhatsApp_Image_2026-12-12_at_03.45.14_cb606196.jpeg',
     alt: 'Vanilla custard and condensed milk scones in a white ceramic dish',
     category: 'scones',
-    position: '50% 48.5%',
+    position: '50% 50%',
   },
   {
     src: '/assets/aistudio/WhatsApp_Image_2026-12-12_at_03.45.19_5e1207d7.jpeg',
     alt: 'Five golden freshly baked queen cakes cooling on a wire rack',
     category: 'queen cakes',
-    position: '50% 48.5%',
+    position: '50% 50%',
   },
   {
     src: '/assets/aistudio/WhatsApp_Image_2026-12-12_at_03.45.19__1__b10a9ef8.jpeg',
     alt: 'Overhead view of golden lemon blueberry scones in a green bucket',
     category: 'scones',
-    position: '50% 48.5%',
+    position: '50% 50%',
   },
   {
     src: '/assets/aistudio/WhatsApp_Image_2026-12-12_at_03.45.26__2__4356f976.jpeg',
     alt: 'A white platter of assorted signature biscuits from Tee’s Warm Delights',
     category: 'assorted biscuits',
-    position: '50% 31%',
+    position: '50% 50%',
+  },
+  {
+    src: '/assets/aistudio/WhatsApp_Image_2026-12-13_at_02.37.25_b2166c75.jpeg',
+    alt: 'Rich double chocolate chip muffins freshly baked in a muffin tin',
+    category: 'muffins',
+    position: '50% 50%',
+  },
+  {
+    src: '/assets/aistudio/WhatsApp_Image_2026-12-13_at_02.37.25__1__6edbf579.jpeg',
+    alt: 'Golden crumble-topped lemon blueberry muffins served on a dark platter',
+    category: 'muffins',
+    position: '50% 50%',
   },
 ]
 
 export const physicalBookCover = {
   src: '/assets/aistudio/WhatsApp_Image_2026-12-12_at_03.45.26__1__dae5fafa.jpeg',
   alt: 'The Ultimate Biscuit Collection — 20 Signature Biscuit Recipes physical recipe book cover',
-  position: '50% 49%',
+  position: '50% 50%',
   brighten: false,
 }
 
@@ -138,25 +150,25 @@ export const ebookCovers = {
   biscuitEbook: {
     src: '/assets/aistudio/WhatsApp_Image_2026-12-12_at_03.45.26__2__4356f976.jpeg',
     alt: 'Biscuit Ebook — 20 homemade biscuit recipes',
-    position: '50% 31%',
+    position: '50% 50%',
     brighten: false,
   },
   sconesEbook: {
     src: '/assets/aistudio/WhatsApp_Image_2026-12-12_at_03.45.25_3c39ba80.jpeg',
     alt: 'Scones Ebook featuring golden blueberry scones',
-    position: '50% 49%',
-    brighten: true,
+    position: '50% 50%',
+    brighten: false,
   },
   bakingJournal: {
     src: '/assets/aistudio/WhatsApp_Image_2026-12-12_at_03.45.27__1__91aec218.jpeg',
     alt: 'The Baking Journal — Baking recipes for beginners eBook cover',
-    position: '50% 47.2%',
+    position: '50% 50%',
     brighten: false,
   },
   bakingJournal2: {
     src: '/assets/aistudio/WhatsApp_Image_2026-12-12_at_03.45.27__2__4029ef18.jpeg',
     alt: 'The Baking Journal 2 — Special baking recipes for beginners eBook cover',
-    position: '50% 47.2%',
+    position: '50% 50%',
     brighten: false,
   },
 }
@@ -188,4 +200,6 @@ export const productImageByCategory = {
   lemonPoppyseedScones: galleryPhotos[13].src,
   vanillaCustardCondensedMilkScones: galleryPhotos[14].src,
   queenCakes: galleryPhotos[15].src,
+  chocolateMuffins: galleryPhotos[18].src,
+  lemonBlueberryMuffins: galleryPhotos[19].src,
 }

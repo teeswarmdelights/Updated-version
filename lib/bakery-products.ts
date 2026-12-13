@@ -1,6 +1,6 @@
 import { galleryPhotos } from '@/lib/product-gallery'
 
-export type ProductKind = 'biscuits' | 'scones' | 'queen-cakes' | 'snowballs' | 'treats'
+export type ProductKind = 'biscuits' | 'muffins' | 'scones' | 'queen-cakes' | 'snowballs' | 'treats'
 
 export type DelightSection = {
   eyebrow: string
@@ -134,6 +134,24 @@ export const bakeryProducts: BakeryProduct[] = [
     photoIndex: 6,
     description: 'Pillowy pink-dipped sponge snowballs rolled generously in coconut and filled with fresh cream.',
     varieties: 'Available in 3L Box (R280) and 6L Box (R520).',
+  }),
+  buildDelight({
+    slug: 'chocolate-muffins',
+    kind: 'muffins',
+    title: 'Chocolate muffins',
+    note: 'Rich cocoa & chocolate chip muffins',
+    photoIndex: 18,
+    description: 'Deep, moist homemade chocolate muffins loaded with melted chocolate chips for tea tables and celebrations.',
+    varieties: 'Available in 3L Box (R320), 5L Bucket (R500), 10L Bucket (R900) and 20L Bucket (R1,650).',
+  }),
+  buildDelight({
+    slug: 'lemon-blueberry-muffins',
+    kind: 'muffins',
+    title: 'Lemon blueberry muffins',
+    note: 'Zesty lemon & berry crumble muffins',
+    photoIndex: 19,
+    description: 'Golden bakery muffins bursting with juicy blueberries, bright lemon flavour and a crisp streusel crumble top.',
+    varieties: 'Available in 3L Box (R370), 5L Bucket (R580), 10L Bucket (R1,050) and 20L Bucket (R1,950).',
   }),
 ]
 

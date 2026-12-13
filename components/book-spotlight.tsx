@@ -36,7 +36,7 @@ export default function PhysicalBookSpotlight() {
               <Sparkles size={13} aria-hidden="true" />
               <span>JANUARY DROP · ONLY 200 COPIES MADE</span>
             </div>
-            <Link href={`/catalogue/${book.slug}`} className="book-spotlight-cover" aria-label={`View ${book.name} pre-order details`}>
+            <Link href="/ultimate-biscuit-book" className="book-spotlight-cover" aria-label={`View ${book.name} pre-order details`}>
               <Image
                 src={book.image}
                 alt={book.imageAlt}
@@ -44,8 +44,7 @@ export default function PhysicalBookSpotlight() {
                 unoptimized
                 sizes="(max-width: 760px) 86vw, 420px"
                 style={{
-                  objectPosition: book.imagePosition ?? '50% 49%',
-                  transform: 'scale(1.1)',
+                  objectPosition: book.imagePosition ?? '50% 50%',
                 }}
               />
             </Link>
@@ -99,7 +98,7 @@ export default function PhysicalBookSpotlight() {
           </div>
 
           <div className="book-spotlight-links">
-            <Link className="book-spotlight-details-link" href={`/catalogue/${book.slug}`}>
+            <Link className="book-spotlight-details-link" href="/ultimate-biscuit-book">
               See full book details <ArrowRight size={14} strokeWidth={1.5} aria-hidden="true" />
             </Link>
             {preordered && (

@@ -47,6 +47,10 @@ function productPhoto(productName: string, caption: string): GalleryPhoto | null
     if (label.includes('lemon poppyseed')) return galleryPhotos[13]
     if (label.includes('coconut')) return galleryPhotos[7]
   }
+  if (section.includes('muffin')) {
+    if (label.includes('chocolate')) return galleryPhotos[18]
+    if (label.includes('lemon blueberry')) return galleryPhotos[19]
+  }
   return null
 }
 

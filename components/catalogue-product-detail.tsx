@@ -37,11 +37,22 @@ export function CatalogueProductDetail({ product }: { product: CatalogueProduct 
     setAddedFeedback(selectedSize ? `${product.name} (${selectedSize.label})` : product.name)
   }
 
+  const backHref = product.digital
+    ? '/ebooks'
+    : isPhysicalLimited
+      ? '/catalogue'
+      : '/catalogue'
+  const backLabel = product.digital
+    ? 'Back to eBooks'
+    : isPhysicalLimited
+      ? 'Browse Baked Goods'
+      : 'Back to Baked Goods'
+
   return (
     <section className="catalogue-detail-page">
       <div className="catalogue-width">
         <nav className="catalogue-detail-nav" aria-label="Breadcrumb">
-          <Link href="/catalogue"><ArrowLeft aria-hidden="true" /> Back to catalogue</Link>
+          <Link href={backHref}><ArrowLeft aria-hidden="true" /> {backLabel}</Link>
           <Link href="/"><Home aria-hidden="true" /> Homepage</Link>
         </nav>
         <article className="catalogue-detail">
@@ -62,12 +73,8 @@ export function CatalogueProductDetail({ product }: { product: CatalogueProduct 
               sizes="(max-width: 760px) 100vw, 52vw"
               priority
               style={{
-                objectPosition: product.imagePosition ?? '50% 49%',
-                transform: isPhysicalLimited
-                  ? 'scale(1.1)'
-                  : product.imageScale
-                    ? `scale(${product.imageScale})`
-                    : undefined,
+                objectPosition: product.imagePosition ?? '50% 50%',
+                transform: product.imageScale ? `scale(${product.imageScale})` : undefined,
                 filter: product.imageBrighten ? 'brightness(1.8) contrast(1.06)' : undefined,
               }}
             />
@@ -117,8 +124,15 @@ export function CatalogueProductDetail({ product }: { product: CatalogueProduct 
             <p className="catalogue-detail-note">
               {isPhysicalLimited
                 ? 'Reserve your copy ahead of the January release — add your pre-order to cart or message Tee directly on WhatsApp (067 810 6965). Collection and delivery are arranged separately.'
-                : 'Add your selection to your order or enquire directly on WhatsApp (067 810 6965). Collection and delivery are arranged separately.'}
+                : product.digital
+                  ? 'Digital recipe eBooks are sent directly after order confirmation on WhatsApp (067 810 6965).'
+                  : 'Add your selection to your order or enquire directly on WhatsApp (067 810 6965). Collection and delivery are arranged separately.'}
             </p>
+            {product.digital && (
+              <p className="ebook-policy-notice ebook-policy-notice-detail" role="note">
+                <strong>eBook Policy:</strong> Please save your file safely once received. If you lose an eBook you have already bought, no new copy will be sent to you—this is our policy.
+              </p>
+            )}
             <div className="catalogue-detail-actions">
               <button className="catalogue-detail-order" type="button" onClick={handleAdd}>
                 <ShoppingBag size={15} aria-hidden="true" />
@@ -135,7 +149,9 @@ export function CatalogueProductDetail({ product }: { product: CatalogueProduct 
                 {isPhysicalLimited ? `Pre-order for ${addedFeedback}` : `Added ${addedFeedback}`} ({displayPrice}) added to your shared cart.
               </p>
             )}
-            <Link className="catalogue-detail-back" href="/catalogue">Continue browsing the catalogue</Link>
+            <Link className="catalogue-detail-back" href={product.digital ? '/ebooks' : '/catalogue'}>
+              {product.digital ? 'Continue browsing eBooks' : 'Continue browsing Baked Goods'}
+            </Link>
           </div>
         </article>
       </div>

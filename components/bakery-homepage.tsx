@@ -2,13 +2,13 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { useEffect, useRef, useState } from 'react'
+import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from 'react'
 import { bakeryProducts } from '@/lib/bakery-products'
 import { CartLink, MobileWhatsAppLink } from '@/components/global-actions'
 import PhysicalBookSpotlight from '@/components/book-spotlight'
 import HomeFeaturedProducts from '@/components/home-featured-products'
 import MenuPriceCards from '@/components/menu-price-cards'
-import { galleryPhotos, teePortrait, teePortraitCloseup } from '@/lib/product-gallery'
+import { galleryPhotos, teePortrait, teePortraitCloseup, ebookCovers } from '@/lib/product-gallery'
 import {
   ArrowUpRight,
   MapPin,
@@ -24,7 +24,6 @@ const bakingClassesWhatsAppUrl = `${whatsappUrl}?text=${encodeURIComponent(bakin
 
 const brandImages = {
   logo: '/images/tee-warm-delights-logo.png',
-  tote: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202026-12-01%20at%2017.24.12%20%281%29-b3BVbRXJLkGaD1DcEEk4F3nrqsabaw.jpeg',
 }
 
 const biscuitPrices = {
@@ -97,42 +96,51 @@ const treatBoxPrices = {
   ],
 }
 
-const navItems = [
-  { label: 'Home', href: '/' },
-  { label: 'Our Story', href: '/our-story' },
-  { label: 'Baked Goods', href: '/catalogue' },
-  { label: 'eBooks', href: '/catalogue#recipe-ebooks' },
-  { label: 'Get in Touch', href: '/contact' },
-]
+
+const socialAccounts = [
+  {
+    id: 'instagram',
+    platform: 'Instagram',
+    caption: '@tees_warmdelights',
+    href: 'https://www.instagram.com/tees_warmdelights',
+    icon: 'https://thesvg.org/icons/instagram/default.svg',
+  },
+  {
+    id: 'facebook',
+    platform: 'Facebook',
+    caption: "Tee's Warm Delights",
+    href: 'https://www.facebook.com/search/top?q=Tee%27s%20Warm%20Delights',
+    icon: 'https://thesvg.org/icons/facebook/default.svg',
+  },
+  {
+    id: 'tiktok',
+    platform: 'TikTok',
+    caption: "Tee's Warm Delights",
+    href: 'https://www.tiktok.com/@tees_warm_delghts',
+    icon: 'https://thesvg.org/icons/tiktok/default.svg',
+  },
+] as const
 
 const desktopNavLinks = [
   { label: 'Home', href: '/' },
   { label: 'Our Story', href: '/our-story' },
   { label: 'Baked Goods', href: '/catalogue' },
-  { label: 'eBooks', href: '/catalogue#recipe-ebooks' },
+  { label: 'eBooks', href: '/ebooks' },
   { label: 'Baking Classes', href: bakingClassesWhatsAppUrl, external: true },
   { label: 'Get in Touch', href: '/contact' },
 ]
 
-const menuSections: { title: string; links: { label: string; href: string; external?: boolean }[] }[] = [
-  {
-    title: 'Shop',
-    links: [
-      { label: 'Ultimate Biscuit Book (Pre-Order)', href: '/catalogue/the-ultimate-biscuit-collection-book' },
-      { label: 'Baked Goods', href: '/catalogue' },
-      { label: 'eBooks', href: '/catalogue#recipe-ebooks' },
-    ],
-  },
-  {
-    title: 'About Tee',
-    links: [
-      { label: 'Our Story', href: '/our-story' },
-      { label: 'Get in Touch', href: '/contact' },
-    ],
-  },
+const mobileMenuLinks: { label: string; href: string; external?: boolean; caption?: string }[] = [
+  { label: 'Home', href: '/' },
+  { label: 'Ultimate Biscuit Book', href: '/ultimate-biscuit-book', caption: 'New' },
+  { label: 'Baked Goods', href: '/catalogue' },
+  { label: 'eBooks', href: '/ebooks' },
+  { label: 'Our Story', href: '/our-story' },
+  { label: 'Get in Touch', href: '/contact' },
+  { label: 'Baking Classes', href: bakingClassesWhatsAppUrl, external: true },
 ]
 
-function Reveal({ children, className = '' }: { children: React.ReactNode; className?: string }) {
+function Reveal({ children, className = '' }: { children: ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -158,19 +166,49 @@ function Reveal({ children, className = '' }: { children: React.ReactNode; class
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const closeButtonRef = useRef<HTMLButtonElement>(null)
+  const toggleButtonRef = useRef<HTMLButtonElement>(null)
+  const wasOpenRef = useRef(false)
 
   useEffect(() => {
-    if (!menuOpen) return
+    if (!menuOpen) {
+      if (wasOpenRef.current) {
+        wasOpenRef.current = false
+        toggleButtonRef.current?.focus()
+      }
+      return
+    }
+
+    wasOpenRef.current = true
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const focusTimer = window.setTimeout(() => {
+      closeButtonRef.current?.focus()
+    }, 60)
+
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setMenuOpen(false)
     }
+
+    const desktopMedia = window.matchMedia('(min-width: 761px)')
+    const handleViewportChange = (event: MediaQueryListEvent) => {
+      if (event.matches) setMenuOpen(false)
+    }
+
     document.addEventListener('keydown', handleKeyDown)
-    return () => document.removeEventListener('keydown', handleKeyDown)
+    desktopMedia.addEventListener('change', handleViewportChange)
+    return () => {
+      window.clearTimeout(focusTimer)
+      document.removeEventListener('keydown', handleKeyDown)
+      desktopMedia.removeEventListener('change', handleViewportChange)
+      document.body.style.overflow = previousOverflow
+    }
   }, [menuOpen])
 
   return (
     <header className="site-header">
       <button
+        ref={toggleButtonRef}
         className="menu-toggle"
         type="button"
         aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
@@ -178,7 +216,7 @@ export function Header() {
         aria-expanded={menuOpen}
         onClick={() => setMenuOpen((open) => !open)}
       >
-        {menuOpen ? <X size={21} /> : <Menu size={21} />}
+        {menuOpen ? <X size={21} strokeWidth={1.6} /> : <Menu size={21} strokeWidth={1.6} />}
       </button>
       <Link className="wordmark" href="/" aria-label="Tee's Warm Delights home">
         <span className="wordmark-logo" role="img" aria-label="Tee's Warm Delights logo" style={{ backgroundImage: `url("${brandImages.logo}")` }} />
@@ -194,24 +232,61 @@ export function Header() {
           </Link>
         ))}
       </nav>
-      {menuOpen && <button className="menu-backdrop" type="button" aria-label="Close navigation menu" onClick={() => setMenuOpen(false)} />}
-      <nav id="primary-navigation" className={`main-nav ${menuOpen ? 'is-open' : ''}`} aria-label="Main navigation" aria-hidden={!menuOpen}>
-        <div className="main-nav-intro">
+      <button
+        className={`menu-backdrop${menuOpen ? ' is-open' : ''}`}
+        type="button"
+        aria-label="Close navigation menu"
+        aria-hidden={!menuOpen}
+        tabIndex={menuOpen ? 0 : -1}
+        onClick={() => setMenuOpen(false)}
+      />
+      <nav id="primary-navigation" className={`main-nav${menuOpen ? ' is-open' : ''}`} aria-label="Main navigation" aria-hidden={!menuOpen}>
+        <div className="main-nav-topbar">
+          <button
+            ref={closeButtonRef}
+            className="main-nav-close"
+            type="button"
+            aria-label="Close navigation menu"
+            tabIndex={menuOpen ? 0 : -1}
+            onClick={() => setMenuOpen(false)}
+          >
+            <X size={22} strokeWidth={1.5} />
+          </button>
+        </div>
+        <div className="main-nav-intro main-nav-reveal" style={{ '--nav-step': 0 } as CSSProperties}>
           <span>TEE&apos;S WARM DELIGHTS</span>
           <p>Find something lovely.</p>
         </div>
-        <Link className="main-nav-home" href="/" onClick={() => setMenuOpen(false)}>Home</Link>
-        {menuSections.map((section) => (
-          <div className="main-nav-section" key={section.title}>
-            <p>{section.title}</p>
-            {section.links.map((item) => item.external
-              ? <a className="main-nav-link main-nav-classes" href={item.href} key={item.href} target="_blank" rel="noreferrer">{item.label}<ArrowUpRight size={15} aria-hidden="true" /></a>
-              : <Link className="main-nav-link" href={item.href} key={item.href} onClick={() => setMenuOpen(false)}>{item.label}</Link>)}
-          </div>
-        ))}
-        <div className="main-nav-section">
-          <p>Classes</p>
-          <a className="main-nav-link main-nav-classes" href={bakingClassesWhatsAppUrl} target="_blank" rel="noreferrer" onClick={() => setMenuOpen(false)}>Baking Classes<ArrowUpRight size={15} aria-hidden="true" /></a>
+        <div className="main-nav-list">
+          {mobileMenuLinks.map((item, index) => item.external ? (
+            <a
+              className="main-nav-link main-nav-classes main-nav-reveal"
+              style={{ '--nav-step': index + 1 } as CSSProperties}
+              href={item.href}
+              key={item.href}
+              target="_blank"
+              rel="noreferrer"
+              tabIndex={menuOpen ? 0 : -1}
+              onClick={() => setMenuOpen(false)}
+            >
+              <span>{item.label}</span>
+              <ArrowUpRight size={17} strokeWidth={1.5} aria-hidden="true" />
+            </a>
+          ) : (
+            <Link
+              className={`main-nav-link${item.href === '/' ? ' main-nav-home' : ''} main-nav-reveal`}
+              style={{ '--nav-step': index + 1 } as CSSProperties}
+              href={item.href}
+              key={item.href}
+              tabIndex={menuOpen ? 0 : -1}
+              onClick={() => setMenuOpen(false)}
+            >
+              <span className="main-nav-link-copy">
+                <span>{item.label}</span>
+                {item.caption && <span className="main-nav-new-caption">{item.caption}</span>}
+              </span>
+            </Link>
+          ))}
         </div>
       </nav>
       <div className="header-actions">
@@ -222,14 +297,52 @@ export function Header() {
   )
 }
 
+const heroProducts = [
+  galleryPhotos[0],
+  galleryPhotos[1],
+  galleryPhotos[18],
+  galleryPhotos[10],
+  galleryPhotos[4],
+  galleryPhotos[19],
+  galleryPhotos[6],
+  galleryPhotos[15],
+  galleryPhotos[5],
+  galleryPhotos[3],
+  galleryPhotos[13],
+]
+
 function Hero() {
-  const heroPhoto = galleryPhotos[0]
+  const [activeSlide, setActiveSlide] = useState(0)
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setActiveSlide((current) => (current + 1) % heroProducts.length)
+    }, 5000)
+
+    return () => window.clearInterval(timer)
+  }, [])
 
   return (
     <section className="hero hero-editorial" id="home">
       <Header />
       <div className="hero-banner page-width">
-        <Image src={heroPhoto.src} alt={heroPhoto.alt} fill unoptimized priority sizes="(max-width: 760px) 100vw, 88vw" style={{ objectPosition: heroPhoto.position ?? '50% 49%' }} />
+        {heroProducts.map((photo, index) => (
+          <div
+            className={`hero-banner-slide${index === activeSlide ? ' is-active' : ''}`}
+            key={photo.src}
+            aria-hidden={index !== activeSlide}
+          >
+            <Image
+              src={photo.src}
+              alt={index === activeSlide ? photo.alt : ''}
+              fill
+              unoptimized
+              priority={index === 0}
+              sizes="(max-width: 760px) 100vw, 88vw"
+              style={{ objectPosition: photo.position ?? '50% 50%' }}
+            />
+          </div>
+        ))}
         <div className="hero-banner-copy">
           <p className="eyebrow eyebrow-light"><span /> BAKED WITH LOVE · SPRINGS</p>
           <h1>Good things,<br /><em>made to share.</em></h1>
@@ -248,28 +361,6 @@ function Hero() {
   )
 }
 
-
-function Welcome() {
-  return (
-    <section className="welcome section-pad" id="welcome">
-      <div className="welcome-grid page-width">
-        <Reveal className="welcome-photo-wrap">
-          <div className="welcome-photo-frame">
-            <Image src={brandImages.tote} alt="Tee's Warm Delights logo printed on the bakery's cream tote bag" fill unoptimized sizes="(max-width: 760px) 90vw, 46vw" style={{ objectPosition: '50% 50%', transform: 'scale(1.08)' }} />
-          </div>
-          <p className="photo-caption">MADE IN SMALL BATCHES · SPRINGS</p>
-        </Reveal>
-        <Reveal className="welcome-copy">
-          <p className="eyebrow"><span /> A WARM WELCOME</p>
-          <h2>A Little Taste of <em>Homemade</em> Happiness.</h2>
-          <p className="body-copy">Discover freshly prepared treats, delicious flavours and memorable baking experiences. At Tee&apos;s Warm Delights, every creation is made with passion and love.</p>
-          <p className="body-copy body-copy-small">From the first stir to the last little crumb, we believe the best things are made to be shared.</p>
-          <Link className="text-link" href="/our-story">A little about us <ArrowUpRight size={15} strokeWidth={1.5} /></Link>
-        </Reveal>
-      </div>
-    </section>
-  )
-}
 
 export function Delights() {
   return (
@@ -303,7 +394,7 @@ export function Delights() {
                   />
                   <span className="treat-arrow"><ArrowUpRight size={17} strokeWidth={1.5} /></span>
                 </div>
-                <div className="treat-details"><span className="treat-index">0{index + 1}</span><div><h3>{treat.title}</h3><p>{treat.note}</p></div></div>
+                <div className="treat-details"><span className="treat-index">{String(index + 1).padStart(2, '0')}</span><div><h3>{treat.title}</h3><p>{treat.note}</p></div></div>
               </Link>
             </Reveal>
           ))}
@@ -414,9 +505,13 @@ export function Contact() {
           <div className="contact-detail"><span className="detail-number">01</span><div><span className="detail-label">FIND US</span><p><MapPin size={16} strokeWidth={1.5} /> Selcourt Estate<br /><span className="address-indent">Springs, South Africa</span></p></div></div>
           <div className="contact-detail"><span className="detail-number">02</span><div><span className="detail-label">ORDERS & ENQUIRIES</span><a href={whatsappUrl} target="_blank" rel="noreferrer">Chat with us on WhatsApp <ArrowUpRight size={14} strokeWidth={1.5} /></a></div></div>
           <div className="social-links" aria-label="Tee’s Warm Delights social media">
-            <a href="https://www.instagram.com/tees_warmdelights" target="_blank" rel="noreferrer"><img src="https://thesvg.org/icons/instagram/default.svg" alt="" /><span>Instagram</span><strong>@tees_warmdelights</strong></a>
-            <a href="https://www.facebook.com/search/top?q=Tee%27s%20Warm%20Delights" target="_blank" rel="noreferrer"><img src="https://thesvg.org/icons/facebook/default.svg" alt="" /><span>Facebook</span><strong>Tee&apos;s Warm Delights</strong></a>
-            <a href="https://www.tiktok.com/@tees_warm_delghts" target="_blank" rel="noreferrer"><img src="https://thesvg.org/icons/tiktok/default.svg" alt="" /><span>TikTok</span><strong>@tees_warm_delghts</strong></a>
+            {socialAccounts.map((account) => (
+              <a href={account.href} target="_blank" rel="noreferrer" key={account.id}>
+                <img src={account.icon} alt="" />
+                <span>{account.platform}</span>
+                <strong>{account.caption}</strong>
+              </a>
+            ))}
           </div>
           <p className="collection-note">Collection and delivery arrangements are made separately. Please get in touch to discuss what works for you.</p>
         </Reveal>
@@ -428,7 +523,8 @@ export function Contact() {
 
 function HomeDestinations() {
   const destinations = [
-    { label: 'Baked Goods', note: 'Biscuits, scones, queen cakes & eBooks', href: '/catalogue' },
+    { label: 'Baked Goods', note: 'Biscuits, scones & queen cakes', href: '/catalogue' },
+    { label: 'eBooks', note: 'Digital recipe collections & baking journals', href: '/ebooks' },
     { label: 'Menu & Prices', note: 'Full 2026 package sizes & rates', href: '/menu-prices' },
     { label: 'Our Story', note: 'The journey behind Tee’s Warm Delights', href: '/our-story' },
     { label: 'Scenes', note: 'Fresh batches from Tee’s kitchen', href: '/scenes' },
@@ -451,12 +547,40 @@ function HomeDestinations() {
                 <span className="home-path-label">{destination.label}</span>
                 <span className="home-path-note">{destination.note}</span>
               </div>
-              <ArrowUpRight size={18} strokeWidth={1.5} aria-hidden="true" />
+              <span className="home-path-action" aria-hidden="true">
+                <ArrowUpRight size={16} strokeWidth={1.7} />
+              </span>
             </Link>
           ))}
         </div>
       </div>
     </section>
+  )
+}
+
+function SocialIcon({ id }: { id: (typeof socialAccounts)[number]['id'] }) {
+  if (id === 'instagram') {
+    return (
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+      </svg>
+    )
+  }
+
+  if (id === 'facebook') {
+    return (
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+      </svg>
+    )
+  }
+
+  return (
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
+    </svg>
   )
 }
 
@@ -468,16 +592,31 @@ function SiteFooter() {
           <Link className="route-footer-brand" href="/">TEE&apos;S WARM DELIGHTS</Link>
           <p>Made with care in Springs, South Africa.</p>
         </div>
-        <nav aria-label="Footer navigation">
-          {navItems.map((item) => <Link href={item.href} key={item.href}>{item.label}</Link>)}
-          <a href={bakingClassesWhatsAppUrl} target="_blank" rel="noreferrer">Baking Classes</a>
-        </nav>
+        <div className="route-footer-socials" aria-label="Tee’s Warm Delights social media">
+          <span className="route-footer-social-label">SOCIAL MEDIA</span>
+          <div className="route-footer-social-list">
+            {socialAccounts.map((account) => (
+              <a
+                className="route-footer-social-link"
+                href={account.href}
+                target="_blank"
+                rel="noreferrer"
+                key={account.id}
+              >
+                <SocialIcon id={account.id} />
+                <span className="route-footer-social-platform">{account.platform}</span>
+                <span aria-hidden="true">·</span>
+                <strong>{account.caption}</strong>
+              </a>
+            ))}
+          </div>
+        </div>
       </div>
     </footer>
   )
 }
 
-export function BakeryPageFrame({ children }: { children: React.ReactNode }) {
+export function BakeryPageFrame({ children }: { children: ReactNode }) {
   return (
     <main className="bakery-site bakery-route">
       <Header />
@@ -599,15 +738,68 @@ function BakingClassesInvite() {
   )
 }
 
+function FloatingEbooksTeaser() {
+  const [entered, setEntered] = useState(false)
+  const [dismissed, setDismissed] = useState(false)
+
+  useEffect(() => {
+    const enterTimer = window.setTimeout(() => {
+      setEntered(true)
+    }, 550)
+
+    const exitTimer = window.setTimeout(() => {
+      setEntered(false)
+    }, 5550)
+
+    const unmountTimer = window.setTimeout(() => {
+      setDismissed(true)
+    }, 6300)
+
+    return () => {
+      window.clearTimeout(enterTimer)
+      window.clearTimeout(exitTimer)
+      window.clearTimeout(unmountTimer)
+    }
+  }, [])
+
+  if (dismissed) return null
+
+  return (
+    <aside className={`ebooks-angle-teaser${entered ? ' is-entered' : ''}`} aria-label="Explore recipe eBooks">
+      <button
+        className="ebooks-angle-close"
+        type="button"
+        aria-label="Hide Explore eBooks shortcut"
+        onClick={() => setDismissed(true)}
+      >
+        <X size={12} strokeWidth={2} />
+      </button>
+      <Link className="ebooks-angle-link" href="/ebooks">
+        <span className="ebooks-angle-book">
+          <Image
+            src={ebookCovers.bakingJournal2.src}
+            alt={ebookCovers.bakingJournal2.alt}
+            fill
+            unoptimized
+            sizes="78px"
+            style={{ objectPosition: ebookCovers.bakingJournal2.position ?? '50% 50%' }}
+          />
+        </span>
+        <span className="ebooks-angle-caption">Explore eBooks</span>
+      </Link>
+    </aside>
+  )
+}
+
 export default function BakeryHomepage() {
   return (
     <main className="bakery-site">
       <Hero />
       <PhysicalBookSpotlight />
       <HomeFeaturedProducts />
-      <Welcome />
       <HomeDestinations />
       <SiteFooter />
+      <FloatingEbooksTeaser />
       <BakingClassesInvite />
     </main>
   )

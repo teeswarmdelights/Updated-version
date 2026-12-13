@@ -1,6 +1,6 @@
 import { ebookCovers, physicalBookCover, productImageByCategory } from '@/lib/product-gallery'
 
-export type CatalogueCategoryId = 'limited-edition-book' | 'biscuits' | 'scones-baked-goods' | 'recipe-ebooks'
+export type CatalogueCategoryId = 'limited-edition-book' | 'biscuits' | 'muffins' | 'scones-baked-goods' | 'recipe-ebooks'
 
 export type CatalogueSizeOption = {
   label: string
@@ -45,7 +45,6 @@ export const ultimateBiscuitBookProduct: CatalogueProduct = {
   price: 'R450,00',
   image: physicalBookCover.src,
   imagePosition: physicalBookCover.position,
-  imageScale: 1.2,
   imageBrighten: physicalBookCover.brighten,
   imageAlt: physicalBookCover.alt,
   recipeCount: 20,
@@ -81,7 +80,7 @@ export const catalogueCategories: CatalogueCategory[] = [
           { label: '20L Bucket', price: 'R1,950', amount: 1950 },
         ],
         image: productImageByCategory.assortedBiscuits,
-        imagePosition: '50% 49%',
+        imagePosition: '50% 50%',
         imageAlt: '3L box of assorted biscuits in eight flavours from Tee’s Warm Delights',
       },
       {
@@ -97,7 +96,7 @@ export const catalogueCategories: CatalogueCategory[] = [
           { label: '20L Bucket', price: 'R2,600', amount: 2600 },
         ],
         image: productImageByCategory.assortedChocCreams,
-        imagePosition: '50% 49%',
+        imagePosition: '50% 50%',
         imageAlt: '3L box of Tee’s assorted choc creams biscuits',
       },
       {
@@ -113,7 +112,7 @@ export const catalogueCategories: CatalogueCategory[] = [
           { label: '20L Bucket', price: 'R2,100', amount: 2100 },
         ],
         image: productImageByCategory.chocCoconutCreams,
-        imagePosition: '50% 48%',
+        imagePosition: '50% 50%',
         imageAlt: 'Choc coconut creams sandwich biscuits in a white ceramic dish',
       },
       {
@@ -129,8 +128,7 @@ export const catalogueCategories: CatalogueCategory[] = [
           { label: '20L Bucket', price: 'R1,650', amount: 1650 },
         ],
         image: productImageByCategory.shortbread,
-        imagePosition: '50% 49%',
-        imageBrighten: true,
+        imagePosition: '50% 50%',
         imageAlt: 'Golden milky shortbread squares arranged on a white tray',
       },
       {
@@ -144,7 +142,7 @@ export const catalogueCategories: CatalogueCategory[] = [
           { label: '6L Box', price: 'R550', amount: 550 },
         ],
         image: productImageByCategory.ginger,
-        imagePosition: '50% 49%',
+        imagePosition: '50% 50%',
         imageAlt: 'Crackled ginger biscuits on a white serving tray',
       },
       {
@@ -158,8 +156,47 @@ export const catalogueCategories: CatalogueCategory[] = [
           { label: '6L Box', price: 'R520', amount: 520 },
         ],
         image: productImageByCategory.snowballs,
-        imagePosition: '50% 49%',
+        imagePosition: '50% 50%',
         imageAlt: 'Soft coconut-dusted snowballs cooling on a wire rack',
+      },
+    ],
+  },
+  {
+    id: 'muffins',
+    heading: 'Muffins',
+    intro: 'Freshly baked homemade muffins from the 2026 price list in Chocolate and Lemon Blueberry.',
+    products: [
+      {
+        slug: 'chocolate-muffins',
+        category: 'muffins',
+        name: 'Chocolate Muffins',
+        description: 'Rich, moist chocolate muffins studded with chocolate chips, freshly baked to order.',
+        price: 'From R320',
+        sizes: [
+          { label: '3L Box', price: 'R320', amount: 320 },
+          { label: '5L Bucket', price: 'R500', amount: 500 },
+          { label: '10L Bucket', price: 'R900', amount: 900 },
+          { label: '20L Bucket', price: 'R1,650', amount: 1650 },
+        ],
+        image: productImageByCategory.chocolateMuffins,
+        imagePosition: '50% 50%',
+        imageAlt: 'Rich double chocolate chip muffins freshly baked in a muffin tin',
+      },
+      {
+        slug: 'lemon-blueberry-muffins',
+        category: 'muffins',
+        name: 'Lemon Blueberry Muffins',
+        description: 'Tender lemon muffins bursting with blueberries and finished with a golden crumble topping.',
+        price: 'From R370',
+        sizes: [
+          { label: '3L Box', price: 'R370', amount: 370 },
+          { label: '5L Bucket', price: 'R580', amount: 580 },
+          { label: '10L Bucket', price: 'R1,050', amount: 1050 },
+          { label: '20L Bucket', price: 'R1,950', amount: 1950 },
+        ],
+        image: productImageByCategory.lemonBlueberryMuffins,
+        imagePosition: '50% 50%',
+        imageAlt: 'Golden crumble-topped lemon blueberry muffins served on a dark platter',
       },
     ],
   },
@@ -180,7 +217,7 @@ export const catalogueCategories: CatalogueCategory[] = [
           { label: '20L Bucket', price: 'R1,600', amount: 1600 },
         ],
         image: productImageByCategory.assortedScones,
-        imagePosition: '50% 47%',
+        imagePosition: '50% 50%',
         imageAlt: 'A 20L bucket filled with assorted scones in three flavours',
       },
       {
@@ -196,7 +233,7 @@ export const catalogueCategories: CatalogueCategory[] = [
           { label: '20L Bucket', price: 'R1,400', amount: 1400 },
         ],
         image: productImageByCategory.coconutScones,
-        imagePosition: '50% 49%',
+        imagePosition: '50% 50%',
         imageAlt: 'Golden coconut scones arranged on a black serving tray',
       },
       {
@@ -212,7 +249,7 @@ export const catalogueCategories: CatalogueCategory[] = [
           { label: '20L Bucket', price: 'R1,450', amount: 1450 },
         ],
         image: productImageByCategory.appleCinnamonScones,
-        imagePosition: '50% 48.5%',
+        imagePosition: '50% 50%',
         imageAlt: 'Warm golden apple cinnamon scones in a green bucket',
       },
       {
@@ -228,7 +265,7 @@ export const catalogueCategories: CatalogueCategory[] = [
           { label: '20L Bucket', price: 'R1,400', amount: 1400 },
         ],
         image: productImageByCategory.lemonBlueberryScones,
-        imagePosition: '50% 48.5%',
+        imagePosition: '50% 50%',
         imageAlt: 'Golden lemon blueberry scones filled in a green bucket',
       },
       {
@@ -244,7 +281,7 @@ export const catalogueCategories: CatalogueCategory[] = [
           { label: '20L Bucket', price: 'R1,350', amount: 1350 },
         ],
         image: productImageByCategory.lemonPoppyseedScones,
-        imagePosition: '50% 48.5%',
+        imagePosition: '50% 50%',
         imageAlt: 'Golden glazed lemon poppyseed scones on a baking sheet',
       },
       {
@@ -260,7 +297,7 @@ export const catalogueCategories: CatalogueCategory[] = [
           { label: '20L Bucket', price: 'R1,350', amount: 1350 },
         ],
         image: productImageByCategory.vanillaCustardScones,
-        imagePosition: '50% 48.5%',
+        imagePosition: '50% 50%',
         imageAlt: 'Square golden vanilla custard scones stacked on a wooden tray',
       },
       {
@@ -276,7 +313,7 @@ export const catalogueCategories: CatalogueCategory[] = [
           { label: '20L Bucket', price: 'R1,400', amount: 1400 },
         ],
         image: productImageByCategory.orangeCinnamonScones,
-        imagePosition: '50% 48.5%',
+        imagePosition: '50% 50%',
         imageAlt: 'Freshly baked orange cinnamon scones packed in a lined box',
       },
       {
@@ -292,7 +329,7 @@ export const catalogueCategories: CatalogueCategory[] = [
           { label: '20L Bucket', price: 'R1,500', amount: 1500 },
         ],
         image: productImageByCategory.vanillaCustardCondensedMilkScones,
-        imagePosition: '50% 48.5%',
+        imagePosition: '50% 50%',
         imageAlt: 'Vanilla custard and condensed milk scones in a white ceramic dish',
       },
       {
@@ -308,7 +345,7 @@ export const catalogueCategories: CatalogueCategory[] = [
           { label: '20L Bucket', price: 'R1,600', amount: 1600 },
         ],
         image: productImageByCategory.queenCakes,
-        imagePosition: '50% 48.5%',
+        imagePosition: '50% 50%',
         imageAlt: 'Five golden freshly baked queen cakes cooling on a wire rack',
       },
     ],
@@ -326,7 +363,6 @@ export const catalogueCategories: CatalogueCategory[] = [
         price: 'R200',
         image: ebookCovers.biscuitEbook.src,
         imagePosition: ebookCovers.biscuitEbook.position,
-        imageScale: 1.15,
         imageBrighten: ebookCovers.biscuitEbook.brighten,
         imageAlt: ebookCovers.biscuitEbook.alt,
         recipeCount: 20,
@@ -340,7 +376,6 @@ export const catalogueCategories: CatalogueCategory[] = [
         price: 'R150',
         image: ebookCovers.sconesEbook.src,
         imagePosition: ebookCovers.sconesEbook.position,
-        imageScale: 1.16,
         imageBrighten: ebookCovers.sconesEbook.brighten,
         imageAlt: ebookCovers.sconesEbook.alt,
         digital: true,

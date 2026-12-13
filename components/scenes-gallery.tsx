@@ -10,6 +10,7 @@ const sceneCategories: GalleryCategory[] = [
   'choc creams',
   'shortbread',
   'ginger biscuits',
+  'muffins',
   'scones',
   'queen cakes',
   'snowballs',
