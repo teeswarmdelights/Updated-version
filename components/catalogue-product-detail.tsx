@@ -7,6 +7,7 @@ import Link from 'next/link'
 import { ArrowLeft, ArrowUpRight, BookOpen, Calendar, Home, ShoppingBag } from 'lucide-react'
 import type { CatalogueProduct } from '@/lib/catalogue-products'
 import { getProductWhatsAppUrl } from '@/lib/catalogue-products'
+import { getProductImageDimensions } from '@/lib/product-gallery'
 
 export function CatalogueProductDetail({ product }: { product: CatalogueProduct }) {
   const { addItem } = useCart()
@@ -17,6 +18,7 @@ export function CatalogueProductDetail({ product }: { product: CatalogueProduct 
   const displayPrice = selectedSize ? selectedSize.price : product.price
   const displayAmount = selectedSize ? selectedSize.amount : parseRand(product.price)
   const isPhysicalLimited = Boolean(product.physicalLimited)
+  const imageDimensions = getProductImageDimensions(product.image)
 
   const handleAdd = () => {
     const cartName = isPhysicalLimited ? `${product.name} (Physical Book)` : product.name
@@ -68,13 +70,15 @@ export function CatalogueProductDetail({ product }: { product: CatalogueProduct 
             <Image
               src={product.image}
               alt={product.imageAlt}
-              fill
+              width={imageDimensions.width}
+              height={imageDimensions.height}
               unoptimized
               sizes="(max-width: 760px) 100vw, 52vw"
               priority
               style={{
-                objectPosition: product.imagePosition ?? '50% 50%',
-                transform: product.imageScale ? `scale(${product.imageScale})` : undefined,
+                width: '100%',
+                height: 'auto',
+                display: 'block',
                 filter: product.imageBrighten ? 'brightness(1.8) contrast(1.06)' : undefined,
               }}
             />

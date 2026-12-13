@@ -203,3 +203,34 @@ export const productImageByCategory = {
   chocolateMuffins: galleryPhotos[18].src,
   lemonBlueberryMuffins: galleryPhotos[19].src,
 }
+
+const productImageDimensions: Record<string, { width: number; height: number }> = {
+  '/assets/aistudio/WhatsApp_Image_2026-12-12_at_03.45.26__3__45509282.jpeg': { width: 738, height: 980 },
+  '/assets/aistudio/WhatsApp_Image_2026-12-12_at_03.45.28__1__cbc8addf.jpeg': { width: 738, height: 926 },
+  '/assets/aistudio/WhatsApp_Image_2026-12-12_at_03.45.23__3__7fa2a853.jpeg': { width: 738, height: 980 },
+  '/assets/aistudio/WhatsApp_Image_2026-12-12_at_03.45.25__2__12a13aae.jpeg': { width: 738, height: 1148 },
+  '/assets/aistudio/WhatsApp_Image_2026-12-12_at_03.45.25__1__48eafc42.jpeg': { width: 738, height: 980 },
+  '/assets/aistudio/WhatsApp_Image_2026-12-12_at_03.45.24_fabe3ffb.jpeg': { width: 738, height: 980 },
+  '/assets/aistudio/WhatsApp_Image_2026-12-12_at_03.45.26_dcf35e87.jpeg': { width: 738, height: 980 },
+  '/assets/aistudio/WhatsApp_Image_2026-12-12_at_03.45.23__2__a4c2e970.jpeg': { width: 738, height: 1148 },
+  '/assets/aistudio/WhatsApp_Image_2026-12-12_at_03.45.28__2__6d30d0b8.jpeg': { width: 738, height: 881 },
+  '/assets/aistudio/WhatsApp_Image_2026-12-12_at_03.45.22__2__d6041fbe.jpeg': { width: 738, height: 980 },
+  '/assets/aistudio/WhatsApp_Image_2026-12-12_at_03.45.22_fbda6a30.jpeg': { width: 738, height: 980 },
+  '/assets/aistudio/WhatsApp_Image_2026-12-12_at_03.45.20_e1cc9875.jpeg': { width: 738, height: 926 },
+  '/assets/aistudio/WhatsApp_Image_2026-12-12_at_03.45.18__1__9af30a25.jpeg': { width: 738, height: 980 },
+  '/assets/aistudio/WhatsApp_Image_2026-12-12_at_03.45.18_2b344b83.jpeg': { width: 738, height: 1148 },
+  '/assets/aistudio/WhatsApp_Image_2026-12-12_at_03.45.14_cb606196.jpeg': { width: 738, height: 890 },
+  '/assets/aistudio/WhatsApp_Image_2026-12-12_at_03.45.19_5e1207d7.jpeg': { width: 738, height: 980 },
+  '/assets/aistudio/WhatsApp_Image_2026-12-12_at_03.45.19__1__b10a9ef8.jpeg': { width: 738, height: 908 },
+  '/assets/aistudio/WhatsApp_Image_2026-12-12_at_03.45.26__2__4356f976.jpeg': { width: 738, height: 943 },
+  '/assets/aistudio/WhatsApp_Image_2026-12-13_at_02.37.25_b2166c75.jpeg': { width: 738, height: 1148 },
+  '/assets/aistudio/WhatsApp_Image_2026-12-13_at_02.37.25__1__6edbf579.jpeg': { width: 738, height: 982 },
+  '/assets/aistudio/WhatsApp_Image_2026-12-12_at_03.45.26__1__dae5fafa.jpeg': { width: 738, height: 882 },
+  '/assets/aistudio/WhatsApp_Image_2026-12-12_at_03.45.25_3c39ba80.jpeg': { width: 738, height: 980 },
+  '/assets/aistudio/WhatsApp_Image_2026-12-12_at_03.45.27__1__91aec218.jpeg': { width: 736, height: 1041 },
+  '/assets/aistudio/WhatsApp_Image_2026-12-12_at_03.45.27__2__4029ef18.jpeg': { width: 736, height: 1041 },
+}
+
+export function getProductImageDimensions(src: string) {
+  return productImageDimensions[src] ?? { width: 738, height: 980 }
+}
